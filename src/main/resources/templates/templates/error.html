@@ -1,0 +1,14 @@
+<!DOCTYPE html>
+<html lang="uk" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head('Помилка')}"></head>
+<body>
+<header th:replace="~{fragments :: header}"></header>
+<main>
+    <div class="panel">
+        <h1 th:text="'Помилка ' + ${status}">Помилка</h1>
+        <p th:text="${message != null and message != '' ? message : (error != null ? error : 'Щось пішло не так')}"></p>
+        <a th:href="@{/projects}">До списку проєктів</a>
+    </div>
+</main>
+</body>
+</html>

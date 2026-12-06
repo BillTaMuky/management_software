@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="uk" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head('Вхід')}"></head>
+<body>
+<header th:replace="~{fragments :: header}"></header>
+<main class="narrow">
+    <div class="panel">
+        <h1>Вхід до системи</h1>
+        <div th:replace="~{fragments :: flash}"></div>
+        <div class="alert error" th:if="${param.error}">Невірна пошта або пароль</div>
+        <div class="alert info" th:if="${param.logout}">Ви вийшли із системи</div>
+        <form th:action="@{/login}" method="post">
+            <label>Електронна пошта <input type="email" name="email" required autofocus></label>
+            <label style="margin-top:10px">Пароль <input type="password" name="password" required></label>
+            <div class="actions">
+                <button type="submit">Увійти</button>
+                <a th:href="@{/register}">Реєстрація</a>
+            </div>
+        </form>
+    </div>
+</main>
+</body>
+</html>
