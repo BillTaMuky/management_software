@@ -1,9 +1,19 @@
 package com.example.management_software.web.form;
 
-import com.example.management_software.domain.model.*;
+import com.example.management_software.domain.model.MemberRole;
+import com.example.management_software.domain.model.Methodology;
+import com.example.management_software.domain.model.Priority;
+import com.example.management_software.domain.model.TaskType;
+import com.example.management_software.domain.model.VersionRelation;
 import com.example.management_software.service.TaskService.TaskData;
 import com.example.management_software.service.VersionService.NewVersion;
-import jakarta.validation.constraints.*;
+import jakarta.validation.constraints.DecimalMax;
+import jakarta.validation.constraints.DecimalMin;
+import jakarta.validation.constraints.Email;
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotNull;
+import jakarta.validation.constraints.Positive;
+import jakarta.validation.constraints.Size;
 
 import java.math.BigDecimal;
 import java.time.LocalDate;

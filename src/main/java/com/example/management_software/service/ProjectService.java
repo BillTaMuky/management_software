@@ -2,7 +2,12 @@ package com.example.management_software.service;
 
 import com.example.management_software.domain.CurrentUser;
 import com.example.management_software.domain.methodology.MethodologySettings;
-import com.example.management_software.domain.model.*;
+import com.example.management_software.domain.model.MemberRole;
+import com.example.management_software.domain.model.Methodology;
+import com.example.management_software.domain.model.Project;
+import com.example.management_software.domain.model.ProjectMember;
+import com.example.management_software.domain.model.ProjectMemberId;
+import com.example.management_software.domain.model.User;
 import com.example.management_software.domain.repository.ProjectMemberRepository;
 import com.example.management_software.domain.repository.ProjectRepository;
 import com.example.management_software.domain.repository.UserRepository;

@@ -1,9 +1,20 @@
 package com.example.management_software.service;
 
 import com.example.management_software.domain.CurrentUser;
-import com.example.management_software.domain.board.*;
+import com.example.management_software.domain.board.BoardView;
+import com.example.management_software.domain.board.CardStyleFactory;
+import com.example.management_software.domain.board.ColumnView;
+import com.example.management_software.domain.board.StyleKind;
+import com.example.management_software.domain.board.TaskCardView;
 import com.example.management_software.domain.methodology.MethodologyFactoryProvider;
-import com.example.management_software.domain.model.*;
+import com.example.management_software.domain.model.Iteration;
+import com.example.management_software.domain.model.Methodology;
+import com.example.management_software.domain.model.Project;
+import com.example.management_software.domain.model.ProjectMember;
+import com.example.management_software.domain.model.Task;
+import com.example.management_software.domain.model.TaskStatus;
+import com.example.management_software.domain.model.TaskStatusHistory;
+import com.example.management_software.domain.model.User;
 import com.example.management_software.domain.notification.Events.StatusChangedEvent;
 import com.example.management_software.domain.repository.IterationRepository;
 import com.example.management_software.domain.repository.TaskRepository;
@@ -16,7 +27,12 @@ import org.springframework.context.ApplicationEventPublisher;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
-import java.util.*;
+import java.util.ArrayList;
+import java.util.LinkedHashMap;
+import java.util.List;
+import java.util.Map;
+import java.util.Objects;
+import java.util.Optional;
 import java.util.stream.Collectors;
 
 @Service

@@ -1,8 +1,19 @@
 package com.example.management_software.service;
 
 import com.example.management_software.domain.CurrentUser;
-import com.example.management_software.domain.model.*;
-import com.example.management_software.domain.repository.*;
+import com.example.management_software.domain.model.Iteration;
+import com.example.management_software.domain.model.ProjectMember;
+import com.example.management_software.domain.model.Project;
+import com.example.management_software.domain.model.Task;
+import com.example.management_software.domain.model.TaskVersion;
+import com.example.management_software.domain.model.VersionFile;
+import com.example.management_software.domain.model.VersionRelation;
+import com.example.management_software.domain.repository.IterationRepository;
+import com.example.management_software.domain.repository.ProjectMemberRepository;
+import com.example.management_software.domain.repository.TaskRepository;
+import com.example.management_software.domain.repository.TaskVersionRepository;
+import com.example.management_software.domain.repository.VersionFileRepository;
+import com.example.management_software.domain.repository.VersionRepository;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 

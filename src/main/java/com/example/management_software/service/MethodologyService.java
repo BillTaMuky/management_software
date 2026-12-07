@@ -1,7 +1,11 @@
 package com.example.management_software.service;
 
 import com.example.management_software.domain.CurrentUser;
-import com.example.management_software.domain.methodology.*;
+import com.example.management_software.domain.methodology.MethodologyFactory;
+import com.example.management_software.domain.methodology.MethodologyFactoryProvider;
+import com.example.management_software.domain.methodology.MethodologySettings;
+import com.example.management_software.domain.methodology.MigrationPlan;
+import com.example.management_software.domain.methodology.TaskMigrator;
 import com.example.management_software.domain.model.Methodology;
 import com.example.management_software.domain.model.MethodologyChange;
 import com.example.management_software.domain.model.Project;

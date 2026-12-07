@@ -1,7 +1,16 @@
 package com.example.management_software.service;
 
 import com.example.management_software.domain.CurrentUser;
-import com.example.management_software.domain.model.*;
+import com.example.management_software.domain.model.Attachment;
+import com.example.management_software.domain.model.Iteration;
+import com.example.management_software.domain.model.IterationState;
+import com.example.management_software.domain.model.Methodology;
+import com.example.management_software.domain.model.Project;
+import com.example.management_software.domain.model.ProjectMember;
+import com.example.management_software.domain.model.RupPhase;
+import com.example.management_software.domain.model.StatusCategory;
+import com.example.management_software.domain.model.Task;
+import com.example.management_software.domain.model.User;
 import com.example.management_software.domain.repository.AttachmentRepository;
 import com.example.management_software.domain.repository.IterationRepository;
 import com.example.management_software.domain.repository.TaskRepository;
