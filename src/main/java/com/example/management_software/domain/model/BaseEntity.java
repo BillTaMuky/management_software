@@ -6,12 +6,6 @@ import jakarta.persistence.Id;
 import jakarta.persistence.MappedSuperclass;
 import org.hibernate.Hibernate;
 
-/**
- * Спільний предок для всіх сутностей з простим ключем id (BIGINT GENERATED ALWAYS AS IDENTITY).
- * Ключ видає база під час вставки, тому до збереження id дорівнює null.
- * Дві сутності рівні, лише якщо це той самий збережений рядок таблиці; Hibernate.getClass
- * потрібен, щоб lazy-проксі порівнювався з реальним об'єктом коректно.
- */
 @MappedSuperclass
 public abstract class BaseEntity {
 
@@ -32,7 +26,8 @@ public abstract class BaseEntity {
         if (this == o) return true;
         if (o == null || Hibernate.getClass(this) != Hibernate.getClass(o)) return false;
         Long otherId = ((BaseEntity) o).getId();
-        return id != null && id.equals(otherId);
+        Long myId = getId();
+        return myId != null && myId.equals(otherId);
     }
 
     @Override

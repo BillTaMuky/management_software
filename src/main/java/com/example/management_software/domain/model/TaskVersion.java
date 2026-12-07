@@ -10,10 +10,6 @@ import jakarta.persistence.Table;
 
 import java.util.Objects;
 
-/**
- * Зв'язок задачі з версією. Неключових полів немає, тому сутність незмінна: щоб змінити тип зв'язку,
- * старий запис видаляють і створюють новий. Створюється так: new TaskVersion(task, version, FIXED_IN).
- */
 @Entity
 @Table(name = "task_versions")
 public class TaskVersion {

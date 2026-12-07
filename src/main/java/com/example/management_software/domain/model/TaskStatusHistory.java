@@ -10,11 +10,6 @@ import jakarta.persistence.Table;
 
 import java.time.LocalDateTime;
 
-/**
- * Запис журналу змін статусу задачі. Створюється один раз останнім обробником ланцюжка перевірок
- * у тій самій транзакції, що й сама зміна статусу, і більше не змінюється, тому сеттерів немає.
- * Також з цих записів будується діаграма згоряння спринту.
- */
 @Entity
 @Table(name = "task_status_history")
 public class TaskStatusHistory extends BaseEntity {

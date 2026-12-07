@@ -7,6 +7,8 @@ import jakarta.persistence.Enumerated;
 import jakarta.persistence.FetchType;
 import jakarta.persistence.JoinColumn;
 import jakarta.persistence.ManyToOne;
+import jakarta.persistence.CascadeType;
+import jakarta.persistence.OneToMany;
 import jakarta.persistence.PrePersist;
 import jakarta.persistence.PreUpdate;
 import jakarta.persistence.Table;
@@ -14,14 +16,9 @@ import jakarta.persistence.Table;
 import java.math.BigDecimal;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
+import java.util.ArrayList;
+import java.util.List;
 
-/**
- * Задача проєкту. Поля project тут немає: проєкт визначається через статус (status.getProject()),
- * так схема лишається в 3НФ. Вимога - це задача типу STORY, а виділені з неї задачі посилаються
- * на неї через parent. Метод moveTo лише переставляє задачу; перевірки переходу, WIP-ліміту
- * і запис в історію робить BoardService через ланцюжок обробників, тож напряму з контролера
- * його не викликайте.
- */
 @Entity
 @Table(name = "tasks")
 public class Task extends BaseEntity {
@@ -71,6 +68,9 @@ public class Task extends BaseEntity {
     @Column(name = "updated_at", nullable = false)
     private LocalDateTime updatedAt;
 
+    @OneToMany(mappedBy = "task", cascade = CascadeType.ALL, orphanRemoval = true)
+    private List<TaskAssignee> assignees = new ArrayList<>();
+
     protected Task() {
     }
 
@@ -97,6 +97,28 @@ public class Task extends BaseEntity {
     public void moveTo(TaskStatus newStatus, int newPosition) {
         this.status = newStatus;
         this.position = newPosition;
+    }
+
+    public boolean assign(User user) {
+        if (isAssignedTo(user)) return false;
+        assignees.add(new TaskAssignee(this, user));
+        return true;
+    }
+
+    public boolean unassign(User user) {
+        return assignees.removeIf(a -> a.getUser().equals(user));
+    }
+
+    public boolean isAssignedTo(User user) {
+        return assignees.stream().anyMatch(a -> a.getUser().equals(user));
+    }
+
+    public List<User> getAssigneeUsers() {
+        return assignees.stream().map(TaskAssignee::getUser).toList();
+    }
+
+    public List<TaskAssignee> getAssignees() {
+        return List.copyOf(assignees);
     }
 
     public Project getProject() {

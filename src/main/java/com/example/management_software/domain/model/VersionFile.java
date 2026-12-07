@@ -12,11 +12,6 @@ import org.hibernate.type.SqlTypes;
 
 import java.time.LocalDateTime;
 
-/**
- * Виконуваний файл (білд) версії, наприклад окремо для Windows і Linux. Як і у вкладень, у базі
- * лише метадані, а файл - у сховищі. Контрольну суму SHA-256 рахує сервіс під час завантаження,
- * щоб користувач міг перевірити цілісність скачаного білда.
- */
 @Entity
 @Table(name = "version_files")
 public class VersionFile extends BaseEntity {

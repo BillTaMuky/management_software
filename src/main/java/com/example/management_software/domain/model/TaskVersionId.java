@@ -8,10 +8,6 @@ import jakarta.persistence.Enumerated;
 import java.io.Serializable;
 import java.util.Objects;
 
-/**
- * Складений ключ task_versions (task_id, version_id, relation). Тип зв'язку входить до ключа,
- * бо одна задача може бути і знайдена в 1.0, і виправлена в 1.1 - це два різні записи.
- */
 @Embeddable
 public class TaskVersionId implements Serializable {
 

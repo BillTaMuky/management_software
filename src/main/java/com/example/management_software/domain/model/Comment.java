@@ -10,10 +10,6 @@ import jakarta.persistence.Table;
 
 import java.time.LocalDateTime;
 
-/**
- * Коментар до задачі. Текст змінюється лише через edit(), який заодно ставить час редагування,
- * щоб в інтерфейсі можна було показати позначку «змінено».
- */
 @Entity
 @Table(name = "comments")
 public class Comment extends BaseEntity {

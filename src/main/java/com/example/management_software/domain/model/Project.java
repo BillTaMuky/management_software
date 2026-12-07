@@ -10,12 +10,6 @@ import jakarta.persistence.Table;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
 
-/**
- * Проєкт - центральна сутність, навколо якої групуються команда, дошка, ітерації та версії.
- * Новий проєкт створюється як чернетка без методології; activate() викликає MethodologyService,
- * коли фабрика вже сформувала дошку. Пряма зміна поля methodology поза цим сервісом
- * залишить проєкт без узгодженої дошки, тому окремого сеттера для неї немає.
- */
 @Entity
 @Table(name = "projects")
 public class Project extends BaseEntity {

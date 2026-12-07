@@ -13,10 +13,6 @@ import jakarta.persistence.Table;
 import java.time.LocalDateTime;
 import java.util.Objects;
 
-/**
- * Виконавець задачі. У задачі може бути кілька виконавців або жодного, тому це окрема сутність,
- * а не поле в Task. Передача задачі іншому учаснику - це видалення одного запису і створення іншого.
- */
 @Entity
 @Table(name = "task_assignees")
 public class TaskAssignee {

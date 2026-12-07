@@ -6,9 +6,6 @@ import jakarta.persistence.Embeddable;
 import java.io.Serializable;
 import java.util.Objects;
 
-/**
- * Складений ключ таблиці task_assignees (task_id, user_id). Заповнюється через @MapsId у TaskAssignee.
- */
 @Embeddable
 public class TaskAssigneeId implements Serializable {
 

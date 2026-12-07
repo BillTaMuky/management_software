@@ -11,12 +11,6 @@ import jakarta.persistence.Table;
 
 import java.time.LocalDate;
 
-/**
- * Ітерація проєкту: спринт Agile або фаза RUP, обидва зберігаються в таблиці iterations.
- * Різниця лише в полі phase - у спринта воно null. Тому для створення є два фабричні методи,
- * sprint(...) і phase(...), а конструктор закритий. Перетин спринтів у часі забороняє
- * обмеження EXCLUDE у базі, тож при збереженні може прилетіти DataIntegrityViolationException.
- */
 @Entity
 @Table(name = "iterations")
 public class Iteration extends BaseEntity {

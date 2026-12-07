@@ -6,11 +6,6 @@ import jakarta.persistence.Embeddable;
 import java.io.Serializable;
 import java.util.Objects;
 
-/**
- * Складений ключ таблиці project_members (project_id, user_id).
- * Значення заповнює Hibernate через @MapsId у ProjectMember, вручну його створювати не треба,
- * хіба що для пошуку: memberRepository.findById(new ProjectMemberId(projectId, userId)).
- */
 @Embeddable
 public class ProjectMemberId implements Serializable {
 

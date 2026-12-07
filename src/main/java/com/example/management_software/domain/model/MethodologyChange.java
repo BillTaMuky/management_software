@@ -12,10 +12,6 @@ import jakarta.persistence.Table;
 
 import java.time.LocalDateTime;
 
-/**
- * Запис в історії проєкту про зміну методології. MethodologyService створює його в кінці тієї ж
- * транзакції, у якій перебудовано дошку. Для першого вибору методології з чернетки from дорівнює null.
- */
 @Entity
 @Table(name = "methodology_changes")
 public class MethodologyChange extends BaseEntity {

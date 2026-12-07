@@ -12,11 +12,6 @@ import jakarta.persistence.Table;
 
 import java.time.LocalDateTime;
 
-/**
- * Збережене сповіщення, яке користувач бачить у системі. Це запис для каналу «в застосунку»;
- * лист на пошту відправляє окремий канал і в цю таблицю нічого не пише. Не плутати з абстракцією
- * сповіщення з патерна Bridge у пакеті domain.notification - та лише формує і доставляє подію.
- */
 @Entity
 @Table(name = "notifications")
 public class Notification extends BaseEntity {

@@ -9,12 +9,6 @@ import jakarta.persistence.JoinColumn;
 import jakarta.persistence.ManyToOne;
 import jakarta.persistence.Table;
 
-/**
- * Статус задачі, він же колонка дошки. Окремої таблиці для дошки немає: дошка проєкту - це його
- * неархівні статуси, відсортовані за position. Колонки створює фабрика методології, а при зміні
- * методології старі колонки архівуються, і задачі переходять у нові з тією самою категорією.
- * wipLimit має сенс лише для Kanban, для інших методологій він null.
- */
 @Entity
 @Table(name = "task_statuses")
 public class TaskStatus extends BaseEntity {

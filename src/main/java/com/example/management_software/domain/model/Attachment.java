@@ -10,11 +10,6 @@ import jakarta.persistence.Table;
 
 import java.time.LocalDateTime;
 
-/**
- * Метадані файлу, вкладеного до задачі. Сам файл лежить у файловому сховищі за storagePath,
- * у базі його вмісту немає. Спочатку FileStorage зберігає файл і повертає шлях, потім створюється
- * ця сутність; читати файл треба лише через FileStorage, щоб спрацювала перевірка прав (Proxy).
- */
 @Entity
 @Table(name = "attachments")
 public class Attachment extends BaseEntity {

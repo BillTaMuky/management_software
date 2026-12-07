@@ -9,11 +9,6 @@ import jakarta.persistence.Table;
 
 import java.time.LocalDateTime;
 
-/**
- * Версія (реліз) програмного продукту в межах проєкту. Номер унікальний лише всередині проєкту,
- * це гарантує обмеження в базі; VersionService перевіряє його заздалегідь, щоб показати
- * зрозуміле повідомлення. Білди версії - це окремі записи VersionFile, задачі прив'язуються через TaskVersion.
- */
 @Entity
 @Table(name = "versions")
 public class Version extends BaseEntity {

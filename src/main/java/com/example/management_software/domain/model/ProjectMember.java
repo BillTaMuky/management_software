@@ -15,11 +15,6 @@ import jakarta.persistence.Table;
 import java.time.LocalDateTime;
 import java.util.Objects;
 
-/**
- * Участь користувача в проєкті разом з його роллю. Саме цю сутність читає ProjectAccessChecker,
- * щоб вирішити, чи може користувач виконати дію. Створюється конструктором з проєктом і користувачем,
- * ключ Hibernate складає з їхніх id сам.
- */
 @Entity
 @Table(name = "project_members")
 public class ProjectMember {

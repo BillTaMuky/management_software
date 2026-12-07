@@ -7,11 +7,6 @@ import jakarta.persistence.Table;
 
 import java.time.LocalDateTime;
 
-/**
- * Зареєстрований користувач системи. Email одночасно є логіном і адресою для сповіщень.
- * Пароль зберігається лише як BCrypt-хеш, сам хеш формує PasswordEncoder у сервісі реєстрації.
- * Ролі тут немає: роль залежить від проєкту і живе в ProjectMember.
- */
 @Entity
 @Table(name = "users")
 public class User extends BaseEntity {
