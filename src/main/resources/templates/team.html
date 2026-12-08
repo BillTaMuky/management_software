@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="uk" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head('Команда')}"></head>
+<body>
+<header th:replace="~{fragments :: header}"></header>
+<main>
+    <div th:replace="~{fragments :: tabs('team')}"></div>
+    <div th:replace="~{fragments :: flash}"></div>
+
+    <table class="panel">
+        <tr><th>Учасник</th><th>Пошта</th><th>Роль</th><th>У команді з</th><th></th></tr>
+        <tr th:each="m : ${members}">
+            <td th:text="${m.fullName}"></td>
+            <td th:text="${m.email}"></td>
+            <td>
+                <form th:if="${project.canManage()}" class="inline" method="post"
+                      th:action="@{/projects/{id}/team/{u}/role(id=${project.id}, u=${m.userId})}">
+                    <select name="role" onchange="this.form.submit()">
+                        <option th:each="r : ${roles}" th:value="${r}" th:text="${r}" th:selected="${r == m.role}"></option>
+                    </select>
+                </form>
+                <span th:unless="${project.canManage()}" th:text="${m.role}"></span>
+            </td>
+            <td class="muted" th:text="${#temporals.format(m.joinedAt, 'dd.MM.yyyy')}"></td>
+            <td>
+                <form th:if="${project.canManage()}" class="inline" method="post"
+                      th:action="@{/projects/{id}/team/{u}/remove(id=${project.id}, u=${m.userId})}">
+                    <button class="small secondary" type="submit">Видалити</button>
+                </form>
+            </td>
+        </tr>
+    </table>
+
+    <div class="panel" th:if="${project.canManage()}">
+        <h2 style="margin-top:0">Додати учасника</h2>
+        <form th:action="@{/projects/{id}/team(id=${project.id})}" method="post" class="actions">
+            <input type="email" name="email" placeholder="Пошта зареєстрованого користувача" required>
+            <select name="role">
+                <option th:each="r : ${roles}" th:value="${r}" th:text="${r}" th:selected="${r.name() == 'DEVELOPER'}"></option>
+            </select>
+            <button type="submit">Додати</button>
+        </form>
+    </div>
+</main>
+</body>
+</html>

@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="uk" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head('Дошка')}"></head>
+<body>
+<header th:replace="~{fragments :: header}"></header>
+<main>
+    <div th:replace="~{fragments :: tabs('board')}"></div>
+    <div th:replace="~{fragments :: flash}"></div>
+    <div class="alert info" th:if="${page.notice}" th:text="${page.notice}"></div>
+    <div id="board-msg" class="alert error hidden"></div>
+
+    <form th:if="${project.rup}" method="get" class="actions" style="margin-bottom:12px">
+        <label>Фаза
+            <select name="iteration" onchange="this.form.submit()">
+                <option value="">усі задачі</option>
+                <option th:each="o : ${page.iterations}" th:value="${o.id}" th:text="${o.label}"
+                        th:selected="${o.id == page.iterationFilter}"></option>
+            </select>
+        </label>
+    </form>
+
+    <details class="panel" th:if="${project.canEdit()}">
+        <summary>Нова задача</summary>
+        <form th:action="@{/projects/{id}/tasks(id=${project.id})}" method="post">
+            <div class="grid">
+                <label class="wide">Назва <input name="title" required maxlength="200"></label>
+                <label class="wide">Опис <textarea name="description"></textarea></label>
+                <label>Тип
+                    <select name="type">
+                        <option th:each="t : ${types}" th:value="${t}" th:text="${t}" th:selected="${t.name() == 'TASK'}"></option>
+                    </select></label>
+                <label>Пріоритет
+                    <select name="priority">
+                        <option th:each="p : ${priorities}" th:value="${p}" th:text="${p}" th:selected="${p.name() == 'MEDIUM'}"></option>
+                    </select></label>
+                <label>Оцінка, год <input type="number" name="estimateHours" min="0" step="0.5"></label>
+                <label>Крайній термін <input type="date" name="dueDate"></label>
+                <label>Вимога (батьківська STORY)
+                    <select name="parentId">
+                        <option value="">—</option>
+                        <option th:each="s : ${stories}" th:value="${s.id}" th:text="${s.label}"></option>
+                    </select></label>
+                <label th:unless="${project.kanban}">Ітерація
+                    <select name="iterationId">
+                        <option value="">беклог / без ітерації</option>
+                        <option th:each="i : ${iterationOptions}" th:value="${i.id}" th:text="${i.label}"></option>
+                    </select></label>
+                <label th:if="${project.manager}">Виконавець
+                    <select name="assigneeId">
+                        <option value="">—</option>
+                        <option th:each="m : ${assignable}" th:value="${m.id}" th:text="${m.label}"></option>
+                    </select></label>
+            </div>
+            <div class="actions"><button type="submit">Створити задачу</button></div>
+        </form>
+    </details>
+
+    <div class="board" th:attr="data-editable=${project.canEdit()}, data-api=@{/api/tasks/}">
+        <section class="column" th:each="col : ${page.board.columns}"
+                 th:attr="data-status-id=${col.statusId}, data-wip=${col.wipLimit}">
+            <header>
+                <span class="name">
+                    <span th:class="${col.category.cssClass}" th:text="${col.category.icon}">○</span>
+                    <span th:text="${col.name}">To Do</span>
+                </span>
+                <span class="count" th:classappend="${col.full()} ? 'full'"
+                      th:text="${col.wipLimit != null ? col.count() + ' / ' + col.wipLimit : col.count()}">0</span>
+            </header>
+            <div class="cards">
+                <article class="card" th:each="c : ${col.cards}" th:classappend="${c.priority.cssClass}"
+                         th:attr="data-task-id=${c.id}, draggable=${project.canEdit()}">
+                    <div class="meta">
+                        <span class="label" th:classappend="${c.type.cssClass}"
+                              th:text="${c.type.icon + ' ' + c.type.label}">Задача</span>
+                        <span th:text="'#' + ${c.id}">#1</span>
+                    </div>
+                    <a class="title" th:href="@{/tasks/{id}(id=${c.id})}" th:text="${c.title}">Назва</a>
+                    <div class="meta">
+                        <span th:text="${c.assignees.isEmpty() ? 'не призначено' : c.assignees}"></span>
+                        <span th:if="${c.dueDate}" th:text="${c.dueDate}"></span>
+                    </div>
+                    <div class="meta" th:if="${c.iteration != null and !project.agile}">
+                        <span th:text="${c.iteration}"></span>
+                    </div>
+                </article>
+            </div>
+        </section>
+    </div>
+</main>
+<script th:src="@{/js/board.js}"></script>
+</body>
+</html>

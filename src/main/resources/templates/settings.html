@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="uk" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head('Налаштування')}"></head>
+<body>
+<header th:replace="~{fragments :: header}"></header>
+<main>
+    <div th:replace="~{fragments :: tabs('settings')}"></div>
+    <div th:replace="~{fragments :: flash}"></div>
+
+    <div class="panel">
+        <h2 style="margin-top:0">Дані проєкту</h2>
+        <form th:action="@{/projects/{id}/settings(id=${project.id})}" method="post">
+            <fieldset th:disabled="${!project.canManage()}" style="border:0;padding:0;margin:0">
+                <div class="grid">
+                    <label class="wide">Назва <input name="name" required maxlength="150" th:value="${project.name}"></label>
+                    <label class="wide">Опис <textarea name="description" th:text="${project.description}"></textarea></label>
+                    <label>Дата початку <input type="date" name="startDate" th:value="${project.startDate}"></label>
+                    <label>Планове завершення <input type="date" name="endDate" th:value="${project.endDate}"></label>
+                </div>
+                <div class="actions" th:if="${project.canManage()}"><button type="submit">Зберегти</button></div>
+            </fieldset>
+        </form>
+    </div>
+
+    <div class="panel" th:if="${project.canManage()}">
+        <h2 style="margin-top:0" th:text="${project.draft} ? 'Вибір методології' : 'Зміна методології'"></h2>
+        <p class="muted" th:unless="${project.draft}">
+            Поточна: <b th:text="${project.methodology}"></b>. Задачі перейдуть у колонки нової дошки з тією ж категорією
+            статусу, а спринти, фази й колонки попередньої методології буде заархівовано (їх відновить повернення до неї).
+        </p>
+        <form th:action="@{/projects/{id}/methodology/preview(id=${project.id})}" method="get">
+            <div class="choices">
+                <label th:each="m : ${methodologies}" th:unless="${m == project.methodology}">
+                    <input type="radio" name="methodology" th:value="${m}" required> <span th:text="${m}"></span>
+                </label>
+            </div>
+            <div class="grid" style="margin-top:8px">
+                <label>WIP-ліміт «In Progress» (Kanban) <input type="number" min="1" name="wipInProgress"></label>
+                <label>WIP-ліміт «Testing» (Kanban) <input type="number" min="1" name="wipTesting"></label>
+            </div>
+            <div class="actions"><button type="submit">Переглянути наслідки</button></div>
+        </form>
+    </div>
+
+    <div class="panel" th:if="${!history.isEmpty()}">
+        <h2 style="margin-top:0">Історія змін методології</h2>
+        <table>
+            <tr><th>Коли</th><th>Було</th><th>Стало</th><th>Перенесено задач</th><th>Хто</th></tr>
+            <tr th:each="h : ${history}">
+                <td th:text="${#temporals.format(h.at, 'dd.MM.yyyy HH:mm')}"></td>
+                <td th:text="${h.from != null ? h.from : 'чернетка'}"></td>
+                <td th:text="${h.to}"></td>
+                <td th:text="${h.movedTasks}"></td>
+                <td th:text="${h.changedBy}"></td>
+            </tr>
+        </table>
+    </div>
+
+    <div class="panel" th:if="${project.canManage()}">
+        <h2 style="margin-top:0">Архівування</h2>
+        <p class="muted">Заархівований проєкт доступний лише для перегляду.</p>
+        <form th:action="@{/projects/{id}/archive(id=${project.id})}" method="post">
+            <button class="danger" type="submit">Заархівувати проєкт</button>
+        </form>
+    </div>
+</main>
+</body>
+</html>

@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="uk" xmlns:th="http://www.thymeleaf.org">
+
+<head th:fragment="head(title)">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="_csrf" th:content="${_csrf?.token}">
+    <meta name="_csrf_header" th:content="${_csrf?.headerName}">
+    <title th:text="${title} + ' · PM System'">PM System</title>
+    <link rel="stylesheet" th:href="@{/css/main.css}">
+</head>
+
+<body>
+
+<header th:fragment="header" class="topbar">
+    <a class="brand" th:href="@{/projects}">PM System</a>
+    <nav th:if="${me != null}">
+        <a th:href="@{/projects}">Проєкти</a>
+        <a th:href="@{/notifications}" title="Сповіщення">🔔
+            <span class="badge" th:if="${unread != null and unread > 0}" th:text="${unread}">0</span>
+        </a>
+        <span class="who" th:text="${me.fullName}">Ім'я</span>
+        <form th:action="@{/logout}" method="post">
+            <button class="link" type="submit">Вийти</button>
+        </form>
+    </nav>
+</header>
+
+<div th:fragment="flash">
+    <div class="alert error" th:if="${error}" th:text="${error}"></div>
+    <div class="alert warning" th:if="${warning}" th:text="${warning}"></div>
+    <div class="alert success" th:if="${success}" th:text="${success}"></div>
+</div>
+
+<div th:fragment="tabs(active)" class="project-head">
+    <h1>
+        <span th:text="${project.name}">Проєкт</span>
+        <span class="tag" th:text="${project.methodology != null ? project.methodology : 'ЧЕРНЕТКА'}">AGILE</span>
+        <span class="tag muted" th:if="${project.archived}">архів</span>
+        <span class="tag muted" th:text="${project.myRole}">MANAGER</span>
+    </h1>
+    <nav class="tabs">
+        <a th:unless="${project.draft}" th:href="@{/projects/{id}/board(id=${project.id})}"
+           th:classappend="${active == 'board'} ? 'active'">Дошка</a>
+        <a th:if="${project.agile}" th:href="@{/projects/{id}/sprints(id=${project.id})}"
+           th:classappend="${active == 'sprints'} ? 'active'">Спринти</a>
+        <a th:if="${project.rup}" th:href="@{/projects/{id}/phases(id=${project.id})}"
+           th:classappend="${active == 'phases'} ? 'active'">Фази</a>
+        <a th:href="@{/projects/{id}/versions(id=${project.id})}"
+           th:classappend="${active == 'versions'} ? 'active'">Версії</a>
+        <a th:href="@{/projects/{id}/team(id=${project.id})}"
+           th:classappend="${active == 'team'} ? 'active'">Команда</a>
+        <a th:if="${project.canSeeReports()}"
+           th:href="@{/projects/{id}/reports(id=${project.id})}"
+           th:classappend="${active == 'reports'} ? 'active'">Звіти</a>
+        <a th:href="@{/projects/{id}/settings(id=${project.id})}"
+           th:classappend="${active == 'settings'} ? 'active'">Налаштування</a>
+    </nav>
+</div>
+
+</body>
+</html>

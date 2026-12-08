@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="uk" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head('Реєстрація')}"></head>
+<body>
+<header th:replace="~{fragments :: header}"></header>
+<main class="narrow">
+    <div class="panel">
+        <h1>Реєстрація</h1>
+        <div th:replace="~{fragments :: flash}"></div>
+        <form th:action="@{/register}" method="post">
+            <label>Прізвище та ім'я
+                <input name="fullName" required maxlength="150" th:value="${form?.fullName}"></label>
+            <label style="margin-top:10px">Електронна пошта
+                <input type="email" name="email" required th:value="${form?.email}"></label>
+            <label style="margin-top:10px">Пароль (мінімум 6 символів)
+                <input type="password" name="password" required minlength="6"></label>
+            <div class="actions">
+                <button type="submit">Зареєструватися</button>
+                <a th:href="@{/login}">Вже маю обліковий запис</a>
+            </div>
+        </form>
+    </div>
+</main>
+</body>
+</html>
