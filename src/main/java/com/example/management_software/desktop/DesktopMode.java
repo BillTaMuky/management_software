@@ -1,11 +1,10 @@
 package com.example.management_software.desktop;
 
-import java.nio.file.Files;
 import java.nio.file.Path;
 
 /**
- * Запуск з PMSystem.exe (зібраного jpackage). Лаунчер передає -Dapp.desktop=true і
- * -Dspring.profiles.active=desktop, а сам задає jpackage.app-path – шлях до .exe.
+  Запуск з PMSystem.exe (зібраного jpackage). Лаунчер передає -Dapp.desktop=true і
+  -Dspring.profiles.active=desktop, а сам задає jpackage.app-path – шлях до .exe.
  */
 public final class DesktopMode {
 
@@ -17,8 +16,8 @@ public final class DesktopMode {
     }
 
     /**
-     * Дозволяє перевизначати налаштування файлом app/application.properties поруч з .exe,
-     * незалежно від того, з якої робочої папки запущено програму (ярлик, Провідник, консоль).
+      Задає app.home (папка з .exe) і дозволяє перевизначати налаштування файлом app/application.properties,
+      незалежно від того, з якої робочої папки запущено програму (ярлик, Провідник, консоль).
      */
     public static void prepare() {
         String exe = System.getProperty("jpackage.app-path");
@@ -26,14 +25,10 @@ public final class DesktopMode {
             return;
         }
         Path root = Path.of(exe).toAbsolutePath().getParent();
-        // Windows: PMSystem\app\ поруч з PMSystem.exe; Linux/macOS: ../lib/app
-        Path dir = root;
-        for (Path candidate : new Path[]{root.resolve("app"), root.resolveSibling("lib").resolve("app")}) {
-            if (Files.isDirectory(candidate)) {
-                dir = candidate;
-                break;
-            }
-        }
+        // папка з PMSystem.exe: у ній data\ з базою, файлами й журналом (див. application-desktop.properties)
+        System.setProperty("app.home", root.toString());
+        // jpackage кладе jar і application.properties у PMSystem\app\
+        Path dir = root.resolve("app");
         // URI каталогу має закінчуватися на "/", тоді Spring шукає в ньому application.properties
         String uri = dir.toUri().toString();
         if (!uri.endsWith("/")) {

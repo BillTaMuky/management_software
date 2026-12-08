@@ -1,6 +1,6 @@
 package com.example.management_software.domain.notification;
 
-/** Події предметної області; NotificationService обробляє їх після коміту транзакції. */
+/** Події предметної області. NotificationService обробляє їх після коміту транзакції. */
 public final class Events {
 
     private Events() {

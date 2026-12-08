@@ -17,10 +17,6 @@ public abstract class BaseEntity {
         return id;
     }
 
-    public boolean isNew() {
-        return id == null;
-    }
-
     @Override
     public final boolean equals(Object o) {
         if (this == o) return true;

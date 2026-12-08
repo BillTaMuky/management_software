@@ -102,7 +102,7 @@ public class BoardService {
                         styles.get(StyleKind.CATEGORY, c.getCategory()), byColumn.get(c.getId())))
                 .toList();
         List<Option> columnOptions = columns.stream().map(c -> new Option(c.getId(), c.getName())).toList();
-        return new BoardPage(ProjectHeader.of(member), new BoardView(views, notice), columnOptions,
+        return new BoardPage(ProjectHeader.of(member), new BoardView(views), columnOptions,
                 iterationOptions, iterationFilter, notice);
     }
 

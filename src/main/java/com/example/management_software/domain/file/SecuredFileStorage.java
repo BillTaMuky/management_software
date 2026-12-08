@@ -5,7 +5,7 @@ import com.example.management_software.service.ProjectAccessChecker;
 
 import java.io.InputStream;
 
-/** Proxy: єдиний FileStorage, доступний іншим класам; перевіряє права й ліміти. */
+/** Proxy єдиний FileStorage, доступний іншим класам; перевіряє права й ліміти. */
 public class SecuredFileStorage implements FileStorage {
 
     private final FileStorage target;

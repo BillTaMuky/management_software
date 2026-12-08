@@ -11,6 +11,7 @@ import com.example.management_software.domain.file.StoredFile;
 import com.example.management_software.domain.model.Attachment;
 import com.example.management_software.domain.model.Comment;
 import com.example.management_software.domain.model.Iteration;
+import com.example.management_software.domain.model.IterationState;
 import com.example.management_software.domain.model.MemberRole;
 import com.example.management_software.domain.model.Priority;
 import com.example.management_software.domain.model.Project;
@@ -275,18 +276,14 @@ public class TaskService {
         List<VersionLink> links = taskVersions.findForTask(t).stream()
                 .map(tv -> new VersionLink(tv.getVersion().getId(), tv.getVersion().getVersionNumber(), tv.getRelation()))
                 .toList();
-        List<Option> assignable = members.findByProjectWithUsers(p).stream()
-                .filter(ProjectMember::canEditTasks)
-                .map(m -> new Option(m.getUser().getId(), m.getUser().getFullName() + " (" + m.getRole() + ")"))
-                .toList();
         return new TaskPage(ProjectHeader.of(member), view, assignees, commentViews, files, hist, children, links,
-                assignable, iterationOptions(p), storyOptions(p, t.getId()), versionOptions(p));
+                assignable(p), iterationOptions(p), storyOptions(p, t.getId()), versionOptions(p));
     }
 
     @Transactional(readOnly = true)
     public List<Option> iterationOptions(Project p) {
         return iterations.findCurrent(p).stream()
-                .filter(i -> i.getState() != com.example.management_software.domain.model.IterationState.CLOSED)
+                .filter(i -> i.getState() != IterationState.CLOSED)
                 .map(i -> new Option(i.getId(), (i.isSprint() ? "Спринт: " : "Фаза: ") + i.getName()))
                 .toList();
     }
@@ -305,10 +302,13 @@ public class TaskService {
 
     @Transactional(readOnly = true)
     public List<Option> assignableMembers(Long projectId) {
-        Project p = access.requireMember(projectId, currentUser.get()).getProject();
+        return assignable(access.requireMember(projectId, currentUser.get()).getProject());
+    }
+
+    private List<Option> assignable(Project p) {
         return members.findByProjectWithUsers(p).stream()
                 .filter(ProjectMember::canEditTasks)
-                .map(m -> new Option(m.getUser().getId(), m.getUser().getFullName()))
+                .map(m -> new Option(m.getUser().getId(), m.getUser().getFullName() + " (" + m.getRole() + ")"))
                 .toList();
     }
 

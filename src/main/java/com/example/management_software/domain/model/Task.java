@@ -117,10 +117,6 @@ public class Task extends BaseEntity {
         return assignees.stream().map(TaskAssignee::getUser).toList();
     }
 
-    public List<TaskAssignee> getAssignees() {
-        return List.copyOf(assignees);
-    }
-
     public Project getProject() {
         return status.getProject();
     }

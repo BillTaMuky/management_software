@@ -79,7 +79,7 @@ public class PlanningService {
         this.currentUser = currentUser;
     }
 
-    // ---------- Agile ----------
+    // Agile
 
     @Transactional(readOnly = true)
     public SprintsPage sprints(Long projectId) {
@@ -112,7 +112,7 @@ public class PlanningService {
         iterations.save(Iteration.sprint(p, name.trim(), goal, start, end));
     }
 
-    /** Повертає попередження, якщо виконавець перевантажений (сценарій UC9, 4а). */
+    /** Повертає попередження, якщо виконавець перевантажений */
     @Transactional
     public Optional<String> addToSprint(Long sprintId, Long taskId) {
         Iteration sprint = sprint(sprintId);
@@ -175,7 +175,7 @@ public class PlanningService {
         return p;
     }
 
-    // ---------- RUP ----------
+    // RUP
 
     @Transactional(readOnly = true)
     public PhasesPage phases(Long projectId) {

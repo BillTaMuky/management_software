@@ -1,37 +1,30 @@
-HELP.md
-.gradle
+### Gradle ###
+.gradle/
 build/
 !gradle/wrapper/gradle-wrapper.jar
-!**/src/main/**/build/
-!**/src/test/**/build/
 
-### STS ###
-.apt_generated
-.classpath
-.factorypath
-.project
-.settings
-.springBeans
-.sts4-cache
-bin/
-!**/src/main/**/bin/
-!**/src/test/**/bin/
+### Дані та результати запуску ###
+# файлове сховище під час bootRun (app.storage.root=./storage)
+/storage/
+# PMSystem.exe з вбудованою Java, базою й файлами (збирається build-exe.bat)
+/PMSystem/
+/PMSystem-data-backup/
+*.log
 
 ### IntelliJ IDEA ###
-.idea
-*.iws
+.idea/
 *.iml
+*.iws
 *.ipr
 out/
-!**/src/main/**/out/
-!**/src/test/**/out/
 
-### NetBeans ###
-/nbproject/private/
-/nbbuild/
-/dist/
-/nbdist/
-/.nb-gradle/
-
-### VS Code ###
+### Eclipse / VS Code ###
+.classpath
+.project
+.settings/
+bin/
 .vscode/
+
+### ОС ###
+.DS_Store
+Thumbs.db

@@ -52,14 +52,6 @@ public class Notification extends BaseEntity {
         createdAt = LocalDateTime.now();
     }
 
-    public void markRead() {
-        read = true;
-    }
-
-    public User getRecipient() {
-        return recipient;
-    }
-
     public Task getTask() {
         return task;
     }

@@ -3,7 +3,7 @@ package com.example.management_software.domain.board;
 import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
 
-/** Flyweight: один незмінний CardStyle на кожне значення, незалежно від кількості карток. */
+/** один незмінний CardStyle на кожне значення, незалежно від кількості карток. */
 public class CardStyleFactory {
 
     private final Map<StyleKey, CardStyle> pool = new ConcurrentHashMap<>();

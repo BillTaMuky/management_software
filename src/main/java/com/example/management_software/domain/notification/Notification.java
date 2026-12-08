@@ -4,7 +4,7 @@ import com.example.management_software.domain.model.NotificationEventType;
 import com.example.management_software.domain.model.Task;
 import com.example.management_software.domain.model.User;
 
-/** Абстракція патерна Bridge; доставку виконує NotificationChannel. */
+/** Абстракція патерна Bridge доставку виконує NotificationChannel. */
 public abstract class Notification {
 
     protected final NotificationChannel channel;

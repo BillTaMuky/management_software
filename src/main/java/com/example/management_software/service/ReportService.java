@@ -20,11 +20,13 @@ import org.springframework.transaction.annotation.Transactional;
 import java.math.BigDecimal;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
+import java.util.Comparator;
 import java.util.List;
 import java.util.Map;
+import java.util.Objects;
 import java.util.stream.Collectors;
 
-/** Звіти не зберігаються, а будуються під час запиту (FR18). */
+/** Звіти не зберігаються, а будуються під час запиту. */
 @Service
 public class ReportService {
 
@@ -86,7 +88,7 @@ public class ReportService {
     private List<ProgressRow> progress(Project p, LocalDate from, LocalDate to) {
         List<ProgressRow> rows = iterations.findCurrent(p).stream()
                 .filter(i -> (from == null || !i.getEndDate().isBefore(from)) && (to == null || !i.getStartDate().isAfter(to)))
-                .sorted((a, b) -> a.getStartDate().compareTo(b.getStartDate()))
+                .sorted(Comparator.comparing(Iteration::getStartDate))
                 .map(i -> row(i, tasks.findByIteration(i)))
                 .collect(Collectors.toList());
         List<Task> all = tasks.findActiveByProject(p);
@@ -138,7 +140,7 @@ public class ReportService {
     }
 
     private static BigDecimal hours(List<Task> list) {
-        return list.stream().map(Task::getEstimateHours).filter(java.util.Objects::nonNull)
+        return list.stream().map(Task::getEstimateHours).filter(Objects::nonNull)
                 .reduce(BigDecimal.ZERO, BigDecimal::add);
     }
 }

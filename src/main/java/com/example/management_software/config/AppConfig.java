@@ -37,7 +37,7 @@ import java.util.List;
 @EnableConfigurationProperties(AppProperties.class)
 public class AppConfig {
 
-    // ---- методології (Abstract Factory) ----
+    // методології (Abstract Factory)
 
     @Bean
     public MethodologyFactory agileFactory(ProjectAccessChecker access) {
@@ -64,14 +64,14 @@ public class AppConfig {
         return new TaskMigrator(statuses, tasks, iterations);
     }
 
-    // ---- дошка (Flyweight) ----
+    // дошка (Flyweight)
 
     @Bean
     public CardStyleFactory cardStyleFactory() {
         return new CardStyleFactory(new StyleCatalog());
     }
 
-    // ---- сповіщення (Bridge) ----
+    // сповіщення (Bridge)
 
     @Bean
     @Order(1)
@@ -86,14 +86,14 @@ public class AppConfig {
         return new EmailChannel(mailSender, props.mail().from());
     }
 
-    // ---- файли (Proxy) ----
+    // файли (Proxy)
 
     @Bean
     public FileStorage fileStorage(AppProperties props, ProjectAccessChecker access, CurrentUser currentUser) {
         AppProperties.Files f = props.files();
         FileLimits limits = new FileLimits(f.maxAttachmentSize().toBytes(), f.maxBuildSize().toBytes(),
                 new HashSet<>(f.buildExtensions()));
-        // LocalFileStorage навмисно не є бином: обійти перевірки заступника неможливо
+        // LocalFileStorage навмисно не є біном: обійти перевірки заступника неможливо
         return new SecuredFileStorage(new LocalFileStorage(Path.of(props.storage().root())), access, currentUser, limits);
     }
 }

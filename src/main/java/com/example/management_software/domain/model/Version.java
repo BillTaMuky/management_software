@@ -43,10 +43,6 @@ public class Version extends BaseEntity {
         this.releasedAt = when;
     }
 
-    public boolean isReleased() {
-        return releasedAt != null;
-    }
-
     public Project getProject() {
         return project;
     }

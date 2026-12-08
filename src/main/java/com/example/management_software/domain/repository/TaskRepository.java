@@ -16,7 +16,7 @@ public interface TaskRepository extends JpaRepository<Task, Long> {
 
     long countByStatus(TaskStatus status);
 
-    // Дошка: один запит на всі картки разом зі статусами й виконавцями
+    // Дошка один запит на всі картки разом зі статусами й виконавцями
     @Query("""
             select t from Task t
             join fetch t.status s
@@ -30,9 +30,6 @@ public interface TaskRepository extends JpaRepository<Task, Long> {
 
     @Query("select t from Task t join fetch t.status s where s.project = :project and s.archived = false")
     List<Task> findActiveByProject(@Param("project") Project project);
-
-    @Query("select t from Task t join fetch t.status s where s.project = :project order by t.id")
-    List<Task> findAllByProject(@Param("project") Project project);
 
     @Query("""
             select t from Task t join fetch t.status s

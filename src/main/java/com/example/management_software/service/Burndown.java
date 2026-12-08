@@ -16,8 +16,8 @@ import java.util.Map;
 import java.util.stream.Collectors;
 
 /**
- * Діаграма згоряння, обчислена з task_status_history: для кожного дня спринту - сума оцінок
- * (або кількість, якщо оцінок немає) задач, що ще не були в категорії DONE наприкінці дня.
+    Діаграма згоряння, обчислена з task_status_history: для кожного дня спринту - сума оцінок
+    (або кількість, якщо оцінок немає) задач, що ще не були в категорії DONE наприкінці дня.
  */
 public record Burndown(String unit, double total, List<LocalDate> days, String idealPoints, String actualPoints,
                        double remainingNow) {

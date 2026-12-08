@@ -103,10 +103,6 @@ public class Iteration extends BaseEntity {
         return name;
     }
 
-    public void setName(String name) {
-        this.name = name;
-    }
-
     public RupPhase getPhase() {
         return phase;
     }
@@ -115,21 +111,12 @@ public class Iteration extends BaseEntity {
         return goal;
     }
 
-    public void setGoal(String goal) {
-        this.goal = goal;
-    }
-
     public LocalDate getStartDate() {
         return startDate;
     }
 
     public LocalDate getEndDate() {
         return endDate;
-    }
-
-    public void reschedule(LocalDate startDate, LocalDate endDate) {
-        this.startDate = startDate;
-        this.endDate = endDate;
     }
 
     public IterationState getState() {

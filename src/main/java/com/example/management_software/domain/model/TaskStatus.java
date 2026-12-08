@@ -48,10 +48,6 @@ public class TaskStatus extends BaseEntity {
         return category == StatusCategory.DONE;
     }
 
-    public boolean hasWipLimit() {
-        return wipLimit != null;
-    }
-
     public void archive() {
         archived = true;
     }
@@ -66,10 +62,6 @@ public class TaskStatus extends BaseEntity {
 
     public String getName() {
         return name;
-    }
-
-    public void setName(String name) {
-        this.name = name;
     }
 
     public int getPosition() {

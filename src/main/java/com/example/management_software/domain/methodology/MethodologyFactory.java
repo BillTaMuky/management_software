@@ -8,7 +8,7 @@ import com.example.management_software.domain.workflow.StatusChangeHandler;
 
 import java.util.List;
 
-/** Abstract Factory: узгоджений набір об'єктів однієї методології. */
+/** Abstract Factory узгоджений набір об'єктів однієї методології. */
 public interface MethodologyFactory {
 
     Methodology methodology();
@@ -19,6 +19,6 @@ public interface MethodologyFactory {
 
     StatusChangeHandler createStatusChangeChain();
 
-    /** Чи належить ітерація до структури планування цієї методології (для архівування / відновлення). */
+    // Чи належить ітерація до структури планування цієї методології (для архівування / відновлення).
     boolean ownsIteration(Iteration iteration);
 }

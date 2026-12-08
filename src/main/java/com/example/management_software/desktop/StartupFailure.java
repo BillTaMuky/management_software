@@ -3,12 +3,11 @@ package com.example.management_software.desktop;
 import javax.swing.JOptionPane;
 import javax.swing.UIManager;
 import java.net.BindException;
-import java.net.ConnectException;
 import java.util.Locale;
 
 /**
- * Пояснює причину невдалого старту, коли застосунок запущено як .exe (див. DesktopMode).
- * Без цього консольне вікно закрилося б одразу після стека помилки, і користувач нічого б не побачив.
+  Пояснює причину невдалого старту, коли застосунок запущено як .exe (див. DesktopMode).
+  Без цього консольне вікно закрилося б одразу після стека помилки, і користувач нічого б не побачив.
  */
 public final class StartupFailure {
 
@@ -34,26 +33,17 @@ public final class StartupFailure {
 
     static String describe(Throwable error) {
         String chain = chainText(error);
-        String settings = "\n\nНалаштування підключення: файл application.properties у папці app поруч з PMSystem.exe.";
+        String settings = "\n\nНалаштування: файл application.properties у папці app поруч з PMSystem.exe."
+                + "\nЖурнал: data\\pm-system.log.";
         if (has(error, BindException.class) || chain.contains("port") && chain.contains("already in use")) {
             return PORT_BUSY + "\nМабуть, PM System уже запущено – браузер буде відкрито на запущеній копії."
                     + "\nЯкщо порт займає інша програма, змініть server.port." + settings;
         }
-        if (chain.contains("password authentication failed")) {
-            return "PostgreSQL відхилив логін або пароль.\nПеревірте spring.datasource.username і spring.datasource.password."
-                    + settings;
-        }
-        if (chain.contains("database") && chain.contains("does not exist")) {
-            return "У PostgreSQL немає бази pm_system.\nЗапустіть setup-db.bat (або SQL з README) один раз." + settings;
-        }
-        if (has(error, ConnectException.class) || chain.contains("connection to localhost")
-                || chain.contains("connection refused")) {
-            return "Не вдалося підключитися до PostgreSQL.\nПереконайтеся, що сервер PostgreSQL встановлено й запущено"
-                    + " (служба postgresql-x64-NN) і він слухає порт 5432." + settings;
-        }
-        if (chain.contains("btree_gist") || chain.contains("permission denied to create extension")) {
-            return "Не вдалося створити розширення btree_gist.\nВиконайте в базі pm_system від імені postgres:\n"
-                    + "CREATE EXTENSION IF NOT EXISTS btree_gist;" + settings;
+        if (chain.contains("embeddedpostgres")) {
+            return "Не вдалося запустити вбудовану базу даних PostgreSQL.\nМожливі причини:"
+                    + "\n– PM System уже запущено з цієї папки;"
+                    + "\n– порт бази зайнятий іншою програмою (змініть app.embedded-db.port);"
+                    + "\n– не встановлено Microsoft Visual C++ Redistributable (x64)." + settings;
         }
         Throwable root = error;
         while (root.getCause() != null && root.getCause() != root) {
